@@ -39,6 +39,7 @@ function AdminLeadsPage() {
 
         {!leads && (
           <form
+            data-gp-ignore
             onSubmit={(e) => { e.preventDefault(); load() }}
             className="flex gap-2 max-w-md mb-6"
           >

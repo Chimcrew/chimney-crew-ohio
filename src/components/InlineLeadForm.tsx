@@ -102,7 +102,7 @@ export function InlineLeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className={cardCls}>
+    <form data-gp-ignore onSubmit={onSubmit} className={cardCls}>
       <h2 className={titleCls}>{title}</h2>
       <p className={subCls}>{subtitle}</p>
       <div className="mt-4 grid gap-3">

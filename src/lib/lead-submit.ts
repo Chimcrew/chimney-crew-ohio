@@ -66,5 +66,48 @@ export async function submitLead(payload: LeadPayload) {
     );
   }
 
+  reportToGPortal(cleaned);
+
   return { saved: true, via: "function" as const };
+}
+
+declare global {
+  interface Window {
+    GPortalForm?: {
+      send(values: Record<string, string>, formName?: string): void;
+      tap(label: string, place?: string): void;
+      booked(label?: string): void;
+    };
+  }
+}
+
+/**
+ * Report an accepted lead to the G Portal (GS Marketing). Called only after
+ * the server confirmed the submission; the <form>s themselves carry
+ * data-gp-ignore so the portal script never captures them on its own.
+ * Never throws: a portal problem must not turn a saved lead into an error.
+ */
+function reportToGPortal(lead: LeadPayload) {
+  if (typeof window === "undefined") return;
+  try {
+    const values: Record<string, string> = {};
+    const add = (key: string, value?: string) => {
+      if (value) values[key] = value;
+    };
+    add("name", lead.name);
+    add("phone", lead.phone);
+    add("email", lead.email);
+    add("message", lead.notes);
+    add("service", lead.service);
+    add("city", lead.city);
+    add("address", lead.address);
+    add("date", lead.date);
+    add("timeWindow", lead.timeWindow);
+    values.smsConsent = lead.smsConsent ? "yes" : "no";
+    // "Schedule form · /contact" -> "Schedule form"; the portal records the page itself.
+    const formName = lead.source?.split(" · ")[0] || "Lead form";
+    window.GPortalForm?.send(values, formName);
+  } catch {
+    // ignore: tracking must never affect the booking flow
+  }
 }

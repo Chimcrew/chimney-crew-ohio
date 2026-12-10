@@ -174,7 +174,7 @@ export function TimedLeadPopup() {
                 ))}
               </div>
 
-              <form onSubmit={submit} className="mt-5 grid gap-3">
+              <form data-gp-ignore onSubmit={submit} className="mt-5 grid gap-3">
                 <Field
                   label="Your name"
                   value={form.name}

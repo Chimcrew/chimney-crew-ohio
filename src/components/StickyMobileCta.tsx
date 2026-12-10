@@ -22,6 +22,8 @@ export function StickyMobileCta() {
           </a>
           <button
             type="button"
+            data-gp-cta="Book online"
+            data-gp-place="Sticky mobile bar"
             onClick={() => openScheduleDialog()}
             style={{ fontFamily: "'Oswald', sans-serif" }}
             className="inline-flex items-center justify-center gap-1.5 bg-flame px-2 py-2 text-[12px] font-extrabold uppercase tracking-wider text-primary transition active:scale-[0.98]"

@@ -82,6 +82,8 @@ function ServiceAreaPage() {
 
           <button
             type="button"
+            data-gp-cta="Book online"
+            data-gp-place="Service areas"
             onClick={() => openScheduleDialog()}
             className="group mt-8 inline-flex items-center gap-2 bg-primary px-7 py-4 font-display text-sm font-extrabold uppercase tracking-wider text-primary-foreground transition hover:bg-primary/90"
           >
