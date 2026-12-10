@@ -281,7 +281,7 @@ function AdminEstimatesPage() {
         <div className="max-w-md mx-auto">
           <h1 className="text-3xl font-bold mb-2">Estimates & Invoices</h1>
           <p className="text-muted-foreground mb-6">Internal tool — admin access only.</p>
-          <form onSubmit={unlock} className="flex gap-2">
+          <form data-gp-ignore onSubmit={unlock} className="flex gap-2">
             <Input
               type="password" placeholder="Admin passcode" value={passcode}
               onChange={(e) => setPasscode(e.target.value)} autoFocus
@@ -316,7 +316,7 @@ function AdminEstimatesPage() {
           </div>
         </div>
 
-        <form onSubmit={onSend} className="space-y-8">
+        <form data-gp-ignore onSubmit={onSend} className="space-y-8">
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label={`${docType === 'invoice' ? 'Invoice' : 'Estimate'} number`}>
               <Input value={docNumber} onChange={(e) => setDocNumber(e.target.value)} />

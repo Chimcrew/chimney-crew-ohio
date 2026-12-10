@@ -229,6 +229,8 @@ export function SiteHeader() {
           {/* LOCAL button — absolutely centered in the header */}
           <button
             type="button"
+            data-gp-cta="Book online"
+            data-gp-place="Header"
             onClick={() => openScheduleDialog()}
             aria-label="We're local — schedule online"
             className="group pointer-events-auto absolute left-1/2 top-1/2 z-30 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 border border-[oklch(0.18_0.02_250/0.08)] bg-[oklch(0.18_0.02_250/0.03)] px-4 py-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.22em] text-foreground/80 shadow-sm backdrop-blur-xl transition-all active:scale-95 active:bg-[oklch(0.18_0.02_250/0.06)] md:hidden"
@@ -494,6 +496,8 @@ export function SiteHeader() {
             </a>
             <button
               type="button"
+              data-gp-cta="Book online"
+              data-gp-place="Header"
               onClick={() => openScheduleDialog()}
               className="group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap bg-primary px-4 py-2 font-sans text-[13px] font-extrabold tracking-normal text-primary-foreground transition hover:bg-primary/90"
             >
@@ -706,6 +710,8 @@ export function SiteHeader() {
               </a>
               <button
                 type="button"
+                data-gp-cta="Book online"
+                data-gp-place="Mobile menu"
                 onClick={() => { setOpen(false); openScheduleDialog(); }}
                 className="flex items-center justify-center gap-1.5 whitespace-nowrap bg-primary px-4 py-3 font-sans text-[13px] font-extrabold tracking-normal text-primary-foreground"
               >

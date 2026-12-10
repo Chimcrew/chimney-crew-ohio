@@ -251,6 +251,7 @@ function ScheduleFlow({ sourcePath = "", onDone }: { sourcePath?: string; onDone
 
       {/* Compact 3-step form — all fields still submitted together */}
       <form
+        data-gp-ignore
         className="space-y-2"
         noValidate
         onSubmit={(e) => {

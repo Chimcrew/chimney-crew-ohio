@@ -98,7 +98,7 @@ function UnsubscribePage() {
         )}
       </div>
       <p className="mt-4 text-xs text-foreground/50">
-        Need help? Call (614) 683-5763.
+        Need help? Call <a href="tel:6146835763" className="underline">(614) 683-5763</a>.
       </p>
     </div>
   );

@@ -229,6 +229,7 @@ function InlineLeadForm() {
 
   return (
     <form
+      data-gp-ignore
       onSubmit={onSubmit}
       className="rounded-none border border-border/60 bg-card p-5 shadow-[0_20px_60px_-20px_oklch(0_0_0/0.25)] sm:p-6"
     >

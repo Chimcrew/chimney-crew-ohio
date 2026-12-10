@@ -312,6 +312,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
         </form>
         {children}
         <Scripts />
+        {/*
+          The G Portal website code (GS Marketing): lead + visit tracking.
+          Loaded once here so it runs on every page; it follows client-side
+          route changes by itself. Lead forms are sent by our own code, so they
+          carry data-gp-ignore and are reported via GPortalForm.send() in
+          src/lib/lead-submit.ts only after the server accepts them.
+        */}
+        <script src="https://portal.gsmarketingroup.com/api/portal/form?k=VV__x-xxlEfhvr3H0dBvLZgh" async data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-noptimize="1"></script>
       </body>
     </html>
   );
